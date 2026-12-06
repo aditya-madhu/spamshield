@@ -1,27 +1,114 @@
 # SpamShield
 
-**An explainable SMS spam classifier built with Python and Streamlit.**
+**Explainable SMS spam detection with Python and Streamlit.**
 
-**Live app:** [spamshield-aditya-madhu.streamlit.app](https://spamshield-aditya-madhu.streamlit.app/)
+[![Tests](https://github.com/aditya-madhu/spamshield/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aditya-madhu/spamshield/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![Streamlit 1.68.0](https://img.shields.io/badge/Streamlit-1.68.0-FF4B4B?logo=streamlit&logoColor=white)](requirements.txt)
+[![scikit-learn 1.8.0](https://img.shields.io/badge/scikit--learn-1.8.0-F7931E?logo=scikitlearn&logoColor=white)](requirements.txt)
 
-SpamShield combines dataset preparation, exploratory analysis, TF-IDF features, model comparison, held-out evaluation and explanations for individual predictions. The repository includes a trained model, so the application can run immediately after installing its dependencies. No API key is required.
+### [Open the live app → spamshield-sms.streamlit.app](https://spamshield-sms.streamlit.app/)
+
+[Screenshots](#screenshots) · [How it works](#how-it-works) · [Model results](#model-results) · [Quick start](#quick-start) · [Dataset and limits](#dataset-and-limits)
+
+Check a message, inspect the words and phrases influencing its prediction, or analyze a CSV. SpamShield brings the complete ML workflow into one application: data preparation, exploratory analysis, TF-IDF features, model comparison, held-out evaluation, and exact feature explanations.
+
+The repository includes the trained pipeline and aggregate analytics. **Run the app without retraining or API keys.**
+
+## Screenshots
+
+### Message prediction and explanation
+
+![SpamShield classifying a fictional promotional message and showing the word and phrase contributions behind its prediction](docs/images/prediction-explanation.jpg)
+
+*A fictional prize-promotion example receives a 99.0% model spam score. The contribution chart shows the matched words and phrases behind that score; it is not a verified probability of fraud.*
+
+### Aggregate analytics dashboard
+
+![SpamShield analytics dashboard with held-out metrics, a confusion matrix, class distribution, and validation model comparison](docs/images/analytics-dashboard.jpg)
+
+*Held-out test metrics, a confusion matrix, class balance, and validation model comparison in the live app. Dataset charts use aggregate summaries; individual training messages are excluded.*
 
 ## Features
 
-- Classify a message as spam or normal (`ham`) and inspect the model's spam score.
-- See the actual words and phrases that pushed a prediction toward spam or normal.
-- Analyze a CSV, preserve invalid rows with a reason, and download predictions.
-- Explore class distribution, word frequencies, character lengths and word counts.
-- Compare validation scores and inspect held-out precision, recall, F1 and the confusion matrix.
-- Train with your own local dataset and verify data handling, inference, explanations and app behavior with automated tests.
+| Capability | What you can do |
+| --- | --- |
+| **Message classification** | Check an English SMS and inspect its spam score. `ham` means a normal message. |
+| **Exact explanations** | See the learned words and phrases contributing to a prediction, with their signed effects. |
+| **CSV analysis** | Choose a message column, analyze multiple rows, and download predictions with a status for every row. |
+| **Interactive analytics** | Explore class balance, message lengths, word frequencies, model comparisons, and the confusion matrix. |
+| **Reproducible workflow** | Train on a local dataset, inspect saved evaluation metrics, and run automated checks. |
+
+The three app tabs are **Check a message**, **Analyze a CSV**, and **Explore the model**. Try the supplied [fictional example CSV](examples/messages.csv) to explore batch analysis.
+
+**Upload limits:** 2,000 rows · 10 MB · 5,000 characters per message. Empty or oversized messages remain in the results with a skipped status. The download contains `row`, `message`, `prediction`, `spam_score`, and `status`; scores range from 0 to 1.
+
+## How it works
+
+```mermaid
+flowchart TB
+    CSV["Local labeled SMS CSV"] --> Clean["Repair, normalize, deduplicate"]
+    Clean --> Select["Train and select on validation"]
+    Select --> Refit["Refit on train + validation"]
+    Refit --> Model["Saved TF-IDF + Logistic Regression"]
+    Refit --> Metrics["Held-out test evaluation"]
+    Clean --> EDA["Aggregate EDA summaries"]
+
+    subgraph App["Streamlit application"]
+        Input["Message or CSV upload"] --> Predict["Prediction + exact explanation"]
+        Dashboard["Analytics dashboard"]
+    end
+
+    Model --> Predict
+    Metrics --> Dashboard
+    EDA --> Dashboard
+```
+
+### Training and evaluation
+
+The supplied local dataset contained **5,572 messages**. Preparation restored fragments in 50 rows, normalized Unicode and whitespace, and removed 415 case-insensitive duplicate messages. The result was **5,157 unique messages: 4,515 normal and 642 spam**.
+
+A stratified split with seed 42 creates **3,093 training**, **1,032 validation**, and **1,032 test** messages. Three separate TF-IDF pipelines compare Logistic Regression, Complement Naive Bayes, and Multinomial Naive Bayes. Each vocabulary and its IDF values are learned from the training portion during comparison.
+
+Validation spam F1 selects the winner, with precision breaking ties. The winning pipeline is refitted on the **4,125 training and validation messages**, then evaluated once on the held-out test set. The threshold is fixed at **0.50**. Test results are not used for selection or tuning. [Read the model report →](MODEL_REPORT.md)
+
+### Explanations and analytics
+
+For the shipped Logistic Regression model, each active feature contributes **TF-IDF value × learned weight**. The intercept plus all contributions equals the prediction's spam log-odds. Positive contributions push toward spam; negative contributions push toward normal. Contributions are not probability percentage points, and overlapping phrases are separate features. The model score is **uncalibrated**.
+
+The dashboard reads [aggregate EDA reports](reports/eda_aggregates.json). Shared histogram bins and percentages within each class allow fair comparison despite class imbalance. Word-frequency controls distinguish messages containing a word from repeated occurrences. They show up to 30 words per class, restricted to words found in at least 10 messages of that class. Stopword controls affect charts only.
+
+## Model results
+
+**Selected pipeline: TF-IDF + Logistic Regression.** Results below use **1,032 held-out messages** that were excluded from fitting the shipped model.
+
+| Accuracy | Spam precision | Spam recall | Spam F1 |
+| ---: | ---: | ---: | ---: |
+| **98.74%** | **95.28%** | **94.53%** | **94.90%** |
+
+### Confusion matrix
+
+| Actual label | Predicted normal | Predicted spam |
+| --- | ---: | ---: |
+| Normal / ham | 898 | 6 |
+| Spam | 7 | 121 |
+
+The model detected **121 of 128 spam messages**, missed 7, and incorrectly flagged 6 normal messages. An always-normal baseline reached 87.60% accuracy but detected no spam. These results describe this dataset, rather than guaranteed performance on new messages.
+
+[Full methodology](MODEL_REPORT.md) · [Exact metrics and parameters](reports/metrics.json)
 
 ## Quick start
 
-Use **Python 3.12** and run commands from the repository root. Runtime dependency versions are pinned in [requirements.txt](requirements.txt).
+Use **Python 3.12**. Clone the repository, then run commands from its root:
+
+```bash
+git clone https://github.com/aditya-madhu/spamshield.git
+cd spamshield
+```
+
+Alternatively, choose **Code → Download ZIP** on GitHub, extract it, and open a terminal in the extracted project folder.
 
 ### Windows
-
-Open PowerShell or Command Prompt in the project folder:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -29,7 +116,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-If the Python launcher is unavailable, use `python -m venv .venv` after checking that `python --version` reports Python 3.12. The commands above do not require environment activation.
+If the Python launcher is unavailable, use `python -m venv .venv` after checking that `python --version` reports Python 3.12.
 
 ### macOS / Linux
 
@@ -39,63 +126,11 @@ python3.12 -m venv .venv
 .venv/bin/python -m streamlit run app.py
 ```
 
-Open [http://localhost:8501](http://localhost:8501) if the browser does not open automatically. Keep the terminal running while using the app and press **Ctrl+C** to stop it. Installing dependencies requires internet access; predictions use the bundled model.
-
-## Using the app
-
-| Tab | Purpose |
-| --- | --- |
-| **Check a message** | Paste an English SMS or choose an example, then inspect the prediction and feature explanation. |
-| **Analyze a CSV** | Select a message column, analyze the rows and download results. Try [examples/messages.csv](examples/messages.csv). |
-| **Explore the model** | Review dataset distributions, EDA controls, model comparison and held-out results. |
-
-CSV uploads support **2,000 rows**, **10 MB** and **5,000 characters per message**. Blank or oversized messages remain in the output with a skipped status. The downloadable CSV includes `row`, `message`, `prediction`, `spam_score` and `status`; scores range from 0 to 1.
-
-The application does not maintain a prediction-history database or add submitted text to training data. A hosted deployment processes input on its hosting server. This public repository contains aggregate dataset analytics; individual training messages and source-row references are excluded.
-
-## Model results
-
-**Selected model: TF-IDF + Logistic Regression.** These results come from **1,032 held-out messages** excluded from fitting the shipped model.
-
-| Metric | Test result |
-| --- | ---: |
-| Accuracy | **98.74%** |
-| Spam precision | **95.28%** |
-| Spam recall | **94.53%** |
-| Spam F1 | **94.90%** |
-
-| Actual label | Predicted normal | Predicted spam |
-| --- | ---: | ---: |
-| Normal / ham | 898 | 6 |
-| Spam | 7 | 121 |
-
-The classifier detected 121 of 128 spam messages, missed 7, and incorrectly flagged 6 normal messages. An always-normal baseline achieved 87.60% accuracy but detected no spam.
-
-See [MODEL_REPORT.md](MODEL_REPORT.md) for the methodology and [reports/metrics.json](reports/metrics.json) for exact results, parameters and environment metadata.
-
-## How it works
-
-### Data preparation and training
-
-The local source used for the shipped model contained 5,572 messages. The loader restored fragments in 50 rows, normalized Unicode and whitespace, and removed 415 repeated messages using case-insensitive normalized text. The resulting dataset contained **5,157 unique messages: 4,515 normal and 642 spam**. See [data/DATASET.md](data/DATASET.md) for provenance and local-source instructions.
-
-A stratified split with seed 42 creates 3,093 training, 1,032 validation and 1,032 test messages. Each candidate uses its own TF-IDF pipeline, with words and two-word phrases, fitted only on the training portion. Validation spam F1 selects among Logistic Regression, Complement Naive Bayes and Multinomial Naive Bayes; precision breaks ties.
-
-The winner is refitted on the combined 4,125 training and validation messages before the final test evaluation. The decision threshold is 0.50. Test results were not used to tune the model. Exact metrics and split sizes remain available in [reports/metrics.json](reports/metrics.json).
-
-### Exploratory data analysis
-
-The dashboard reads [reports/eda_aggregates.json](reports/eda_aggregates.json), containing class counts, length summaries, shared histogram bins and word-frequency tables. Percentages within each class make lengths comparable despite class imbalance. Controls distinguish messages containing a word from repeated occurrences and show up to 30 words per class. Only words found in at least 10 messages of that class are included. Stopword filtering changes the charts only; the fitted model stays unchanged.
-
-### Exact prediction explanations
-
-For the shipped Logistic Regression model, each active feature contributes **TF-IDF value × learned weight**. The intercept plus all contributions equals the decision's spam log-odds. Positive values push toward spam; negative values push toward normal. The effect of features omitted from the top-feature chart is accounted for separately.
-
-Contributions are **log-odds, not probability percentage points**. Words and phrases can overlap. Explanations describe model associations rather than proof of fraud. If no features match the learned vocabulary, the app explains that the score comes from its starting value. The displayed spam score is uncalibrated.
+Open [localhost:8501](http://localhost:8501) if the browser does not open automatically. Keep the terminal running; press **Ctrl+C** to stop the app. These commands do not require activating the environment. Dependency installation needs internet access; inference uses the bundled model.
 
 ## Train with a local dataset
 
-Supply your own CSV with `v1`/`v2` or `label`/`message` columns. Put it at `data/spam.csv`, or pass another path. The original project CSV is not distributed here. The related UCI collection and conversion instructions are linked in [data/DATASET.md](data/DATASET.md).
+Provide a CSV with `v1`/`v2` or `label`/`message` columns at `data/spam.csv`, or specify another path. The original project CSV is excluded from this public repository. [Dataset provenance and source instructions](data/DATASET.md) include its checksum and details of the related UCI collection.
 
 Using the project's Python environment:
 
@@ -103,9 +138,9 @@ Using the project's Python environment:
 python train.py --data data/spam.csv --seed 42
 ```
 
-Without activation, replace `python` with `.venv\Scripts\python.exe` on Windows or `.venv/bin/python` on macOS/Linux. Training replaces the generated model, metrics and aggregate report while retaining your source CSV. It also writes cleaned messages, split membership and test predictions as local CSVs ignored by Git. Restart Streamlit afterward. Keep message records outside public commits.
+Without activation, replace `python` with `.venv\Scripts\python.exe` on Windows or `.venv/bin/python` on macOS/Linux. Training updates the model, metrics, and aggregate report, and writes record-level reports locally. CSV files in `data/`, CSV reports in `reports/`, and files under `experiments/` are ignored by Git. Keep other source datasets and record-level output directories outside the repository or add explicit ignore rules. Restart Streamlit after training.
 
-To keep a separate experiment, add `--output-dir experiments/run_01`. The app reads the main `artifacts/` and `reports/` directories; experiment output is not automatically used. Exact reproduction of the shipped metrics requires the original CSV with the documented checksum and pinned environment. A different source, including the original UCI download, produces a new experiment; update the reported results after retraining.
+For a separate experiment, add `--output-dir experiments/run_01`. The app continues to read its main `artifacts/` and `reports/` directories. Exact reproduction requires the original source checksum and pinned environment. Different data, including the original UCI download, creates a new experiment; evaluate it and update the documented results before replacing the shipped model.
 
 ## Run the tests
 
@@ -114,44 +149,52 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-Use the environment's Python executable if it is not activated. Tests cover data cleaning, split separation and vocabulary leakage using a temporary synthetic training run, plus fixed fictional inference cases, CSV handling, exact explanation arithmetic, aggregate consistency and Streamlit interactions. The shipped model is never overwritten. [GitHub Actions](.github/workflows/ci.yml) runs the suite on pushes and pull requests; no training dataset is needed for CI.
+Use the environment's Python executable if it is not activated. The suite covers cleaning and split separation on synthetic data, vocabulary leakage checks, fictional inference cases, CSV handling, exact explanation arithmetic, aggregate consistency, and Streamlit interactions. It does not overwrite the shipped model or require the original dataset.
+
+[GitHub Actions](https://github.com/aditya-madhu/spamshield/actions/workflows/ci.yml) runs the suite on pushes and pull requests. The badge at the top reflects the current workflow status.
 
 ## Repository guide
 
 | Path | Purpose |
 | --- | --- |
-| `app.py` | Streamlit interface, uploads, predictions and analytics. |
-| `train.py` | Training, validation-based selection and held-out evaluation. |
-| `spamshield/` | Shared data preparation, inference, EDA and explanations. |
-| `artifacts/model.joblib` | Fitted pipeline and its metadata. |
-| `data/DATASET.md` | Dataset attribution, source checksums and local training instructions. |
-| `reports/metrics.json` | Exact evaluation metrics, split sizes and model metadata. |
-| `reports/eda_aggregates.json` | Aggregate analytics used by the dashboard. |
-| `tests/` | Automated application and model checks. |
-| `examples/messages.csv` | Fictional batch-upload examples. |
+| [`app.py`](app.py) | Streamlit interface, predictions, CSV uploads, and analytics. |
+| [`train.py`](train.py) | Training, validation-based selection, evaluation, and report generation. |
+| [`spamshield/`](spamshield/) | Shared preparation, inference, EDA, and explanation logic. |
+| [`artifacts/model.joblib`](artifacts/model.joblib) | Fitted pipeline and metadata. |
+| [`reports/`](reports/) | Exact evaluation metrics and aggregate analytics. |
+| [`tests/`](tests/) | Model, data, explanation, and application checks. |
+| [`examples/messages.csv`](examples/messages.csv) | Original fictional messages for batch demonstrations. |
+| [`docs/images/`](docs/images/) | Screenshots of the live application. |
+| [`data/DATASET.md`](data/DATASET.md) | Attribution, source checksums, and local training instructions. |
 
 ## Deploy on Streamlit Community Cloud
 
-1. Connect the GitHub repository to [Streamlit Community Cloud](https://share.streamlit.io/).
-2. Choose **Create app** and select the existing repository and branch.
-3. Set the main file path to **`app.py`**.
-4. In **Advanced settings**, select **Python 3.12**. No secrets are required.
-5. Deploy, then verify a message, its explanation, a CSV upload and the analytics views.
+The live deployment is [spamshield-sms.streamlit.app](https://spamshield-sms.streamlit.app/).
 
-Community Cloud installs `requirements.txt` and loads the committed model directly; training is not part of app startup. Keep `artifacts/`, `reports/`, `spamshield/` and `.streamlit/` in the repository. Follow the [official deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) for the current interface.
+| Setting | Value |
+| --- | --- |
+| Repository | `aditya-madhu/spamshield` |
+| Branch | `main` |
+| Main file | `app.py` |
+| Python | `3.12` |
+| Secrets | None required |
 
-The live app is deployed from `aditya-madhu/spamshield`, branch `main`, entry point `app.py`, on Python 3.12. The deployment includes the bundled model and aggregate analytics; it does not contain the source message records.
+To deploy your own copy, connect the repository in [Streamlit Community Cloud](https://share.streamlit.io/), choose **Create app**, set the values above, and select Python 3.12 under **Advanced settings**. Verify a prediction, its explanation, a CSV upload, and the analytics views after deployment.
+
+Community Cloud installs [requirements.txt](requirements.txt) and loads the committed model; training does not run at startup. Keep `artifacts/`, `reports/`, `spamshield/`, and `.streamlit/` with the application. See the [official deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) for the current interface.
 
 ## Dataset and limits
 
-See [data/DATASET.md](data/DATASET.md) for provenance, checksums, comparison with the original SMS Spam Collection and attribution. Dataset terms apply separately from the application code. The unchanged fitted model retains learned words and phrases, including numeric terms; excluding message records is not a claim that the model is fully anonymized.
-
-This educational SMS classifier does not visit links, authenticate senders or identify specific scams. A normal prediction does not guarantee safety. Evaluation uses one random split within the same dataset; closely related templates may remain after exact normalized deduplication. Results on new messages, email or other languages have not been established.
-
-Use the pinned dependencies with the included model. If changing scikit-learn versions, retrain and evaluate in the new environment. Only load model artifacts you trust.
+- **Published data:** The repository contains aggregate statistics and fictional examples. Individual training messages, source-row references, and message-level evaluation exports are excluded. Attribution and source comparisons are documented in [data/DATASET.md](data/DATASET.md); dataset terms apply separately from the application code.
+- **Model vocabulary:** The fitted model retains learned words and phrases, including numeric terms. Excluding full message records does not make the artifact fully anonymized.
+- **Submitted messages:** The application does not maintain a prediction-history database or add inputs to training data. A hosted deployment processes inputs on its hosting server.
+- **Scope:** This educational model was evaluated on English SMS data using one random split. Near-duplicate templates may remain after exact normalized deduplication. Performance on email, other languages, and new scam campaigns has not been established.
+- **Interpretation:** The app does not visit links or authenticate senders. A normal prediction does not establish safety; feature explanations describe the model's associations rather than proof of fraud.
+- **Reproducibility:** Use the pinned dependencies with the bundled model. If changing scikit-learn versions, retrain and evaluate in the new environment. Only load model artifacts you trust.
 
 ## References
 
+- [SMS Spam Collection — UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
 - [Streamlit installation and launch](https://docs.streamlit.io/get-started/installation/command-line)
 - [Streamlit Community Cloud deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 - [scikit-learn: avoiding data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)
