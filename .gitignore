@@ -1,0 +1,29 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.streamlit/secrets.toml
+experiments/
+*.log
+*.zip
+
+# Local training records and row-level outputs must remain outside publication.
+data/*.csv
+data/SMSSpamCollection
+data/SMSSpamCollection.*
+data/readme
+data/SMS_Spam_Collection_README.txt
+reports/*.csv
+
+# Optional generated summaries; metrics and aggregate EDA remain tracked.
+reports/eda_summary.json
+reports/explanation_example.json

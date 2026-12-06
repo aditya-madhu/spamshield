@@ -1,0 +1,10 @@
+# Versions used to train and verify the included model. Python 3.12 recommended.
+streamlit==1.68.0
+pandas==2.2.3
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+altair==6.3.0
+# Matches the version verified on Streamlit Community Cloud.
+pyarrow==24.0.0

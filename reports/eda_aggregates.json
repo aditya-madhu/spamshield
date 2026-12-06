@@ -1,0 +1,2578 @@
+{
+  "schema_version": 1,
+  "cleaned_rows": 5157,
+  "class_distribution": [
+    {
+      "label": "ham",
+      "messages": 4515,
+      "share": 0.8755090168702734
+    },
+    {
+      "label": "spam",
+      "messages": 642,
+      "share": 0.12449098312972659
+    }
+  ],
+  "length_summary": [
+    {
+      "label": "ham",
+      "messages": 4515,
+      "mean_characters": 70.94396456256922,
+      "median_characters": 53.0,
+      "p90_characters": 144.0,
+      "max_characters": 910,
+      "mean_words": 14.24031007751938,
+      "median_words": 11.0,
+      "p90_words": 28.0,
+      "max_words": 171
+    },
+    {
+      "label": "spam",
+      "messages": 642,
+      "mean_characters": 137.88006230529595,
+      "median_characters": 148.5,
+      "p90_characters": 160.0,
+      "max_characters": 224,
+      "mean_words": 23.6993769470405,
+      "median_words": 25.0,
+      "p90_words": 30.0,
+      "max_words": 35
+    }
+  ],
+  "length_histograms": {
+    "characters": [
+      {
+        "label": "ham",
+        "bin_start": 0,
+        "bin_end": 31,
+        "messages": 880,
+        "share": 0.19490586932447398
+      },
+      {
+        "label": "ham",
+        "bin_start": 31,
+        "bin_end": 62,
+        "messages": 1701,
+        "share": 0.3767441860465116
+      },
+      {
+        "label": "ham",
+        "bin_start": 62,
+        "bin_end": 93,
+        "messages": 826,
+        "share": 0.18294573643410852
+      },
+      {
+        "label": "ham",
+        "bin_start": 93,
+        "bin_end": 124,
+        "messages": 413,
+        "share": 0.09147286821705426
+      },
+      {
+        "label": "ham",
+        "bin_start": 124,
+        "bin_end": 155,
+        "messages": 387,
+        "share": 0.08571428571428572
+      },
+      {
+        "label": "ham",
+        "bin_start": 155,
+        "bin_end": 186,
+        "messages": 190,
+        "share": 0.042081949058693245
+      },
+      {
+        "label": "ham",
+        "bin_start": 186,
+        "bin_end": 217,
+        "messages": 35,
+        "share": 0.007751937984496124
+      },
+      {
+        "label": "ham",
+        "bin_start": 217,
+        "bin_end": 248,
+        "messages": 26,
+        "share": 0.005758582502768549
+      },
+      {
+        "label": "ham",
+        "bin_start": 248,
+        "bin_end": 279,
+        "messages": 11,
+        "share": 0.0024363233665559247
+      },
+      {
+        "label": "ham",
+        "bin_start": 279,
+        "bin_end": 310,
+        "messages": 16,
+        "share": 0.0035437430786267998
+      },
+      {
+        "label": "ham",
+        "bin_start": 310,
+        "bin_end": 341,
+        "messages": 10,
+        "share": 0.0022148394241417496
+      },
+      {
+        "label": "ham",
+        "bin_start": 341,
+        "bin_end": 372,
+        "messages": 3,
+        "share": 0.000664451827242525
+      },
+      {
+        "label": "ham",
+        "bin_start": 372,
+        "bin_end": 403,
+        "messages": 4,
+        "share": 0.0008859357696566999
+      },
+      {
+        "label": "ham",
+        "bin_start": 403,
+        "bin_end": 434,
+        "messages": 3,
+        "share": 0.000664451827242525
+      },
+      {
+        "label": "ham",
+        "bin_start": 434,
+        "bin_end": 465,
+        "messages": 4,
+        "share": 0.0008859357696566999
+      },
+      {
+        "label": "ham",
+        "bin_start": 465,
+        "bin_end": 496,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 496,
+        "bin_end": 527,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 527,
+        "bin_end": 558,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 558,
+        "bin_end": 589,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 589,
+        "bin_end": 620,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 620,
+        "bin_end": 651,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 651,
+        "bin_end": 682,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 682,
+        "bin_end": 713,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 713,
+        "bin_end": 744,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 744,
+        "bin_end": 775,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 775,
+        "bin_end": 806,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 806,
+        "bin_end": 837,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 837,
+        "bin_end": 868,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 868,
+        "bin_end": 899,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 899,
+        "bin_end": 930,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "spam",
+        "bin_start": 0,
+        "bin_end": 31,
+        "messages": 4,
+        "share": 0.006230529595015576
+      },
+      {
+        "label": "spam",
+        "bin_start": 31,
+        "bin_end": 62,
+        "messages": 19,
+        "share": 0.029595015576323987
+      },
+      {
+        "label": "spam",
+        "bin_start": 62,
+        "bin_end": 93,
+        "messages": 39,
+        "share": 0.06074766355140187
+      },
+      {
+        "label": "spam",
+        "bin_start": 93,
+        "bin_end": 124,
+        "messages": 71,
+        "share": 0.11059190031152648
+      },
+      {
+        "label": "spam",
+        "bin_start": 124,
+        "bin_end": 155,
+        "messages": 277,
+        "share": 0.43146417445482865
+      },
+      {
+        "label": "spam",
+        "bin_start": 155,
+        "bin_end": 186,
+        "messages": 230,
+        "share": 0.3582554517133956
+      },
+      {
+        "label": "spam",
+        "bin_start": 186,
+        "bin_end": 217,
+        "messages": 1,
+        "share": 0.001557632398753894
+      },
+      {
+        "label": "spam",
+        "bin_start": 217,
+        "bin_end": 248,
+        "messages": 1,
+        "share": 0.001557632398753894
+      },
+      {
+        "label": "spam",
+        "bin_start": 248,
+        "bin_end": 279,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 279,
+        "bin_end": 310,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 310,
+        "bin_end": 341,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 341,
+        "bin_end": 372,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 372,
+        "bin_end": 403,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 403,
+        "bin_end": 434,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 434,
+        "bin_end": 465,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 465,
+        "bin_end": 496,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 496,
+        "bin_end": 527,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 527,
+        "bin_end": 558,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 558,
+        "bin_end": 589,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 589,
+        "bin_end": 620,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 620,
+        "bin_end": 651,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 651,
+        "bin_end": 682,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 682,
+        "bin_end": 713,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 713,
+        "bin_end": 744,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 744,
+        "bin_end": 775,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 775,
+        "bin_end": 806,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 806,
+        "bin_end": 837,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 837,
+        "bin_end": 868,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 868,
+        "bin_end": 899,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 899,
+        "bin_end": 930,
+        "messages": 0,
+        "share": 0.0
+      }
+    ],
+    "words": [
+      {
+        "label": "ham",
+        "bin_start": 0,
+        "bin_end": 6,
+        "messages": 610,
+        "share": 0.13510520487264674
+      },
+      {
+        "label": "ham",
+        "bin_start": 6,
+        "bin_end": 12,
+        "messages": 1814,
+        "share": 0.4017718715393134
+      },
+      {
+        "label": "ham",
+        "bin_start": 12,
+        "bin_end": 18,
+        "messages": 844,
+        "share": 0.18693244739756368
+      },
+      {
+        "label": "ham",
+        "bin_start": 18,
+        "bin_end": 24,
+        "messages": 491,
+        "share": 0.10874861572535992
+      },
+      {
+        "label": "ham",
+        "bin_start": 24,
+        "bin_end": 30,
+        "messages": 369,
+        "share": 0.08172757475083056
+      },
+      {
+        "label": "ham",
+        "bin_start": 30,
+        "bin_end": 36,
+        "messages": 232,
+        "share": 0.051384274640088594
+      },
+      {
+        "label": "ham",
+        "bin_start": 36,
+        "bin_end": 42,
+        "messages": 72,
+        "share": 0.015946843853820596
+      },
+      {
+        "label": "ham",
+        "bin_start": 42,
+        "bin_end": 48,
+        "messages": 23,
+        "share": 0.0050941306755260245
+      },
+      {
+        "label": "ham",
+        "bin_start": 48,
+        "bin_end": 54,
+        "messages": 12,
+        "share": 0.0026578073089701
+      },
+      {
+        "label": "ham",
+        "bin_start": 54,
+        "bin_end": 60,
+        "messages": 13,
+        "share": 0.0028792912513842745
+      },
+      {
+        "label": "ham",
+        "bin_start": 60,
+        "bin_end": 66,
+        "messages": 12,
+        "share": 0.0026578073089701
+      },
+      {
+        "label": "ham",
+        "bin_start": 66,
+        "bin_end": 72,
+        "messages": 7,
+        "share": 0.0015503875968992248
+      },
+      {
+        "label": "ham",
+        "bin_start": 72,
+        "bin_end": 78,
+        "messages": 4,
+        "share": 0.0008859357696566999
+      },
+      {
+        "label": "ham",
+        "bin_start": 78,
+        "bin_end": 84,
+        "messages": 2,
+        "share": 0.00044296788482834997
+      },
+      {
+        "label": "ham",
+        "bin_start": 84,
+        "bin_end": 90,
+        "messages": 2,
+        "share": 0.00044296788482834997
+      },
+      {
+        "label": "ham",
+        "bin_start": 90,
+        "bin_end": 96,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 96,
+        "bin_end": 102,
+        "messages": 2,
+        "share": 0.00044296788482834997
+      },
+      {
+        "label": "ham",
+        "bin_start": 102,
+        "bin_end": 108,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 108,
+        "bin_end": 114,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 114,
+        "bin_end": 120,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 120,
+        "bin_end": 126,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 126,
+        "bin_end": 132,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 132,
+        "bin_end": 138,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 138,
+        "bin_end": 144,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 144,
+        "bin_end": 150,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 150,
+        "bin_end": 156,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 156,
+        "bin_end": 162,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "ham",
+        "bin_start": 162,
+        "bin_end": 168,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "ham",
+        "bin_start": 168,
+        "bin_end": 174,
+        "messages": 1,
+        "share": 0.00022148394241417498
+      },
+      {
+        "label": "spam",
+        "bin_start": 0,
+        "bin_end": 6,
+        "messages": 7,
+        "share": 0.010903426791277258
+      },
+      {
+        "label": "spam",
+        "bin_start": 6,
+        "bin_end": 12,
+        "messages": 25,
+        "share": 0.03894080996884735
+      },
+      {
+        "label": "spam",
+        "bin_start": 12,
+        "bin_end": 18,
+        "messages": 58,
+        "share": 0.09034267912772585
+      },
+      {
+        "label": "spam",
+        "bin_start": 18,
+        "bin_end": 24,
+        "messages": 150,
+        "share": 0.2336448598130841
+      },
+      {
+        "label": "spam",
+        "bin_start": 24,
+        "bin_end": 30,
+        "messages": 328,
+        "share": 0.5109034267912772
+      },
+      {
+        "label": "spam",
+        "bin_start": 30,
+        "bin_end": 36,
+        "messages": 74,
+        "share": 0.11526479750778816
+      },
+      {
+        "label": "spam",
+        "bin_start": 36,
+        "bin_end": 42,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 42,
+        "bin_end": 48,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 48,
+        "bin_end": 54,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 54,
+        "bin_end": 60,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 60,
+        "bin_end": 66,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 66,
+        "bin_end": 72,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 72,
+        "bin_end": 78,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 78,
+        "bin_end": 84,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 84,
+        "bin_end": 90,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 90,
+        "bin_end": 96,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 96,
+        "bin_end": 102,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 102,
+        "bin_end": 108,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 108,
+        "bin_end": 114,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 114,
+        "bin_end": 120,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 120,
+        "bin_end": 126,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 126,
+        "bin_end": 132,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 132,
+        "bin_end": 138,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 138,
+        "bin_end": 144,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 144,
+        "bin_end": 150,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 150,
+        "bin_end": 156,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 156,
+        "bin_end": 162,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 162,
+        "bin_end": 168,
+        "messages": 0,
+        "share": 0.0
+      },
+      {
+        "label": "spam",
+        "bin_start": 168,
+        "bin_end": 174,
+        "messages": 0,
+        "share": 0.0
+      }
+    ]
+  },
+  "word_frequencies": {
+    "messages": {
+      "stopwords_hidden": [
+        {
+          "label": "ham",
+          "word": "just",
+          "count": 271,
+          "documents": 271,
+          "message_share": 0.060022148394241415
+        },
+        {
+          "label": "ham",
+          "word": "ok",
+          "count": 247,
+          "documents": 247,
+          "message_share": 0.05470653377630122
+        },
+        {
+          "label": "ham",
+          "word": "gt",
+          "count": 224,
+          "documents": 224,
+          "message_share": 0.04961240310077519
+        },
+        {
+          "label": "ham",
+          "word": "lt",
+          "count": 224,
+          "documents": 224,
+          "message_share": 0.04961240310077519
+        },
+        {
+          "label": "ham",
+          "word": "ll",
+          "count": 220,
+          "documents": 220,
+          "message_share": 0.048726467331118496
+        },
+        {
+          "label": "ham",
+          "word": "got",
+          "count": 216,
+          "documents": 216,
+          "message_share": 0.04784053156146179
+        },
+        {
+          "label": "ham",
+          "word": "know",
+          "count": 215,
+          "documents": 215,
+          "message_share": 0.047619047619047616
+        },
+        {
+          "label": "ham",
+          "word": "like",
+          "count": 206,
+          "documents": 206,
+          "message_share": 0.04562569213732005
+        },
+        {
+          "label": "ham",
+          "word": "good",
+          "count": 205,
+          "documents": 205,
+          "message_share": 0.04540420819490587
+        },
+        {
+          "label": "ham",
+          "word": "come",
+          "count": 201,
+          "documents": 201,
+          "message_share": 0.04451827242524917
+        },
+        {
+          "label": "ham",
+          "word": "time",
+          "count": 182,
+          "documents": 182,
+          "message_share": 0.040310077519379844
+        },
+        {
+          "label": "ham",
+          "word": "ur",
+          "count": 171,
+          "documents": 171,
+          "message_share": 0.03787375415282392
+        },
+        {
+          "label": "ham",
+          "word": "day",
+          "count": 166,
+          "documents": 166,
+          "message_share": 0.03676633444075304
+        },
+        {
+          "label": "ham",
+          "word": "going",
+          "count": 158,
+          "documents": 158,
+          "message_share": 0.03499446290143964
+        },
+        {
+          "label": "ham",
+          "word": "love",
+          "count": 157,
+          "documents": 157,
+          "message_share": 0.03477297895902547
+        },
+        {
+          "label": "ham",
+          "word": "want",
+          "count": 156,
+          "documents": 156,
+          "message_share": 0.0345514950166113
+        },
+        {
+          "label": "ham",
+          "word": "home",
+          "count": 154,
+          "documents": 154,
+          "message_share": 0.034108527131782945
+        },
+        {
+          "label": "ham",
+          "word": "need",
+          "count": 149,
+          "documents": 149,
+          "message_share": 0.03300110741971207
+        },
+        {
+          "label": "ham",
+          "word": "lor",
+          "count": 142,
+          "documents": 142,
+          "message_share": 0.03145071982281285
+        },
+        {
+          "label": "ham",
+          "word": "don",
+          "count": 130,
+          "documents": 130,
+          "message_share": 0.028792912513842746
+        },
+        {
+          "label": "ham",
+          "word": "da",
+          "count": 126,
+          "documents": 126,
+          "message_share": 0.027906976744186046
+        },
+        {
+          "label": "ham",
+          "word": "today",
+          "count": 126,
+          "documents": 126,
+          "message_share": 0.027906976744186046
+        },
+        {
+          "label": "ham",
+          "word": "think",
+          "count": 123,
+          "documents": 123,
+          "message_share": 0.02724252491694352
+        },
+        {
+          "label": "ham",
+          "word": "dont",
+          "count": 118,
+          "documents": 118,
+          "message_share": 0.026135105204872645
+        },
+        {
+          "label": "ham",
+          "word": "tell",
+          "count": 113,
+          "documents": 113,
+          "message_share": 0.025027685492801773
+        },
+        {
+          "label": "ham",
+          "word": "did",
+          "count": 112,
+          "documents": 112,
+          "message_share": 0.024806201550387597
+        },
+        {
+          "label": "ham",
+          "word": "sorry",
+          "count": 112,
+          "documents": 112,
+          "message_share": 0.024806201550387597
+        },
+        {
+          "label": "ham",
+          "word": "send",
+          "count": 107,
+          "documents": 107,
+          "message_share": 0.023698781838316724
+        },
+        {
+          "label": "ham",
+          "word": "hey",
+          "count": 106,
+          "documents": 106,
+          "message_share": 0.023477297895902548
+        },
+        {
+          "label": "ham",
+          "word": "oh",
+          "count": 106,
+          "documents": 106,
+          "message_share": 0.023477297895902548
+        },
+        {
+          "label": "spam",
+          "word": "free",
+          "count": 144,
+          "documents": 144,
+          "message_share": 0.22429906542056074
+        },
+        {
+          "label": "spam",
+          "word": "txt",
+          "count": 123,
+          "documents": 123,
+          "message_share": 0.19158878504672897
+        },
+        {
+          "label": "spam",
+          "word": "mobile",
+          "count": 96,
+          "documents": 96,
+          "message_share": 0.14953271028037382
+        },
+        {
+          "label": "spam",
+          "word": "ur",
+          "count": 94,
+          "documents": 94,
+          "message_share": 0.14641744548286603
+        },
+        {
+          "label": "spam",
+          "word": "text",
+          "count": 92,
+          "documents": 92,
+          "message_share": 0.14330218068535824
+        },
+        {
+          "label": "spam",
+          "word": "claim",
+          "count": 91,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "stop",
+          "count": 91,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "reply",
+          "count": 85,
+          "documents": 85,
+          "message_share": 0.13239875389408098
+        },
+        {
+          "label": "spam",
+          "word": "www",
+          "count": 81,
+          "documents": 81,
+          "message_share": 0.1261682242990654
+        },
+        {
+          "label": "spam",
+          "word": "prize",
+          "count": 70,
+          "documents": 70,
+          "message_share": 0.10903426791277258
+        },
+        {
+          "label": "spam",
+          "word": "just",
+          "count": 66,
+          "documents": 66,
+          "message_share": 0.102803738317757
+        },
+        {
+          "label": "spam",
+          "word": "new",
+          "count": 63,
+          "documents": 63,
+          "message_share": 0.09813084112149532
+        },
+        {
+          "label": "spam",
+          "word": "send",
+          "count": 58,
+          "documents": 58,
+          "message_share": 0.09034267912772585
+        },
+        {
+          "label": "spam",
+          "word": "won",
+          "count": 58,
+          "documents": 58,
+          "message_share": 0.09034267912772585
+        },
+        {
+          "label": "spam",
+          "word": "uk",
+          "count": 56,
+          "documents": 56,
+          "message_share": 0.08722741433021806
+        },
+        {
+          "label": "spam",
+          "word": "urgent",
+          "count": 56,
+          "documents": 56,
+          "message_share": 0.08722741433021806
+        },
+        {
+          "label": "spam",
+          "word": "cash",
+          "count": 54,
+          "documents": 54,
+          "message_share": 0.08411214953271028
+        },
+        {
+          "label": "spam",
+          "word": "contact",
+          "count": 49,
+          "documents": 49,
+          "message_share": 0.0763239875389408
+        },
+        {
+          "label": "spam",
+          "word": "msg",
+          "count": 49,
+          "documents": 49,
+          "message_share": 0.0763239875389408
+        },
+        {
+          "label": "spam",
+          "word": "com",
+          "count": 47,
+          "documents": 47,
+          "message_share": 0.07320872274143302
+        },
+        {
+          "label": "spam",
+          "word": "service",
+          "count": 47,
+          "documents": 47,
+          "message_share": 0.07320872274143302
+        },
+        {
+          "label": "spam",
+          "word": "win",
+          "count": 47,
+          "documents": 47,
+          "message_share": 0.07320872274143302
+        },
+        {
+          "label": "spam",
+          "word": "phone",
+          "count": 43,
+          "documents": 43,
+          "message_share": 0.06697819314641744
+        },
+        {
+          "label": "spam",
+          "word": "guaranteed",
+          "count": 41,
+          "documents": 41,
+          "message_share": 0.06386292834890965
+        },
+        {
+          "label": "spam",
+          "word": "nokia",
+          "count": 41,
+          "documents": 41,
+          "message_share": 0.06386292834890965
+        },
+        {
+          "label": "spam",
+          "word": "week",
+          "count": 40,
+          "documents": 40,
+          "message_share": 0.06230529595015576
+        },
+        {
+          "label": "spam",
+          "word": "customer",
+          "count": 38,
+          "documents": 38,
+          "message_share": 0.059190031152647975
+        },
+        {
+          "label": "spam",
+          "word": "cs",
+          "count": 36,
+          "documents": 36,
+          "message_share": 0.056074766355140186
+        },
+        {
+          "label": "spam",
+          "word": "draw",
+          "count": 33,
+          "documents": 33,
+          "message_share": 0.0514018691588785
+        },
+        {
+          "label": "spam",
+          "word": "mins",
+          "count": 33,
+          "documents": 33,
+          "message_share": 0.0514018691588785
+        }
+      ],
+      "stopwords_included": [
+        {
+          "label": "ham",
+          "word": "you",
+          "count": 1295,
+          "documents": 1295,
+          "message_share": 0.2868217054263566
+        },
+        {
+          "label": "ham",
+          "word": "to",
+          "count": 1153,
+          "documents": 1153,
+          "message_share": 0.25537098560354377
+        },
+        {
+          "label": "ham",
+          "word": "the",
+          "count": 812,
+          "documents": 812,
+          "message_share": 0.17984496124031008
+        },
+        {
+          "label": "ham",
+          "word": "in",
+          "count": 685,
+          "documents": 685,
+          "message_share": 0.15171650055370986
+        },
+        {
+          "label": "ham",
+          "word": "and",
+          "count": 660,
+          "documents": 660,
+          "message_share": 0.1461794019933555
+        },
+        {
+          "label": "ham",
+          "word": "me",
+          "count": 630,
+          "documents": 630,
+          "message_share": 0.13953488372093023
+        },
+        {
+          "label": "ham",
+          "word": "my",
+          "count": 560,
+          "documents": 560,
+          "message_share": 0.12403100775193798
+        },
+        {
+          "label": "ham",
+          "word": "is",
+          "count": 553,
+          "documents": 553,
+          "message_share": 0.12248062015503876
+        },
+        {
+          "label": "ham",
+          "word": "it",
+          "count": 549,
+          "documents": 549,
+          "message_share": 0.12159468438538205
+        },
+        {
+          "label": "ham",
+          "word": "that",
+          "count": 467,
+          "documents": 467,
+          "message_share": 0.10343300110741971
+        },
+        {
+          "label": "ham",
+          "word": "for",
+          "count": 424,
+          "documents": 424,
+          "message_share": 0.09390919158361019
+        },
+        {
+          "label": "ham",
+          "word": "of",
+          "count": 417,
+          "documents": 417,
+          "message_share": 0.09235880398671097
+        },
+        {
+          "label": "ham",
+          "word": "but",
+          "count": 395,
+          "documents": 395,
+          "message_share": 0.08748615725359911
+        },
+        {
+          "label": "ham",
+          "word": "so",
+          "count": 392,
+          "documents": 392,
+          "message_share": 0.08682170542635659
+        },
+        {
+          "label": "ham",
+          "word": "have",
+          "count": 387,
+          "documents": 387,
+          "message_share": 0.08571428571428572
+        },
+        {
+          "label": "ham",
+          "word": "can",
+          "count": 382,
+          "documents": 382,
+          "message_share": 0.08460686600221484
+        },
+        {
+          "label": "ham",
+          "word": "not",
+          "count": 369,
+          "documents": 369,
+          "message_share": 0.08172757475083056
+        },
+        {
+          "label": "ham",
+          "word": "are",
+          "count": 353,
+          "documents": 353,
+          "message_share": 0.07818383167220376
+        },
+        {
+          "label": "ham",
+          "word": "on",
+          "count": 347,
+          "documents": 347,
+          "message_share": 0.07685492801771872
+        },
+        {
+          "label": "ham",
+          "word": "at",
+          "count": 335,
+          "documents": 335,
+          "message_share": 0.07419712070874862
+        },
+        {
+          "label": "ham",
+          "word": "your",
+          "count": 335,
+          "documents": 335,
+          "message_share": 0.07419712070874862
+        },
+        {
+          "label": "ham",
+          "word": "do",
+          "count": 312,
+          "documents": 312,
+          "message_share": 0.0691029900332226
+        },
+        {
+          "label": "ham",
+          "word": "be",
+          "count": 296,
+          "documents": 296,
+          "message_share": 0.06555924695459579
+        },
+        {
+          "label": "ham",
+          "word": "if",
+          "count": 294,
+          "documents": 294,
+          "message_share": 0.06511627906976744
+        },
+        {
+          "label": "ham",
+          "word": "we",
+          "count": 288,
+          "documents": 288,
+          "message_share": 0.06378737541528239
+        },
+        {
+          "label": "ham",
+          "word": "will",
+          "count": 288,
+          "documents": 288,
+          "message_share": 0.06378737541528239
+        },
+        {
+          "label": "ham",
+          "word": "how",
+          "count": 280,
+          "documents": 280,
+          "message_share": 0.06201550387596899
+        },
+        {
+          "label": "ham",
+          "word": "get",
+          "count": 275,
+          "documents": 275,
+          "message_share": 0.06090808416389812
+        },
+        {
+          "label": "ham",
+          "word": "now",
+          "count": 274,
+          "documents": 274,
+          "message_share": 0.06068660022148394
+        },
+        {
+          "label": "ham",
+          "word": "up",
+          "count": 274,
+          "documents": 274,
+          "message_share": 0.06068660022148394
+        },
+        {
+          "label": "spam",
+          "word": "to",
+          "count": 400,
+          "documents": 400,
+          "message_share": 0.6230529595015576
+        },
+        {
+          "label": "spam",
+          "word": "call",
+          "count": 277,
+          "documents": 277,
+          "message_share": 0.43146417445482865
+        },
+        {
+          "label": "spam",
+          "word": "you",
+          "count": 211,
+          "documents": 211,
+          "message_share": 0.32866043613707163
+        },
+        {
+          "label": "spam",
+          "word": "your",
+          "count": 202,
+          "documents": 202,
+          "message_share": 0.3146417445482866
+        },
+        {
+          "label": "spam",
+          "word": "for",
+          "count": 157,
+          "documents": 157,
+          "message_share": 0.24454828660436137
+        },
+        {
+          "label": "spam",
+          "word": "now",
+          "count": 154,
+          "documents": 154,
+          "message_share": 0.2398753894080997
+        },
+        {
+          "label": "spam",
+          "word": "or",
+          "count": 148,
+          "documents": 148,
+          "message_share": 0.23052959501557632
+        },
+        {
+          "label": "spam",
+          "word": "the",
+          "count": 147,
+          "documents": 147,
+          "message_share": 0.22897196261682243
+        },
+        {
+          "label": "spam",
+          "word": "free",
+          "count": 144,
+          "documents": 144,
+          "message_share": 0.22429906542056074
+        },
+        {
+          "label": "spam",
+          "word": "is",
+          "count": 124,
+          "documents": 124,
+          "message_share": 0.19314641744548286
+        },
+        {
+          "label": "spam",
+          "word": "txt",
+          "count": 123,
+          "documents": 123,
+          "message_share": 0.19158878504672897
+        },
+        {
+          "label": "spam",
+          "word": "from",
+          "count": 114,
+          "documents": 114,
+          "message_share": 0.17757009345794392
+        },
+        {
+          "label": "spam",
+          "word": "have",
+          "count": 106,
+          "documents": 106,
+          "message_share": 0.16510903426791276
+        },
+        {
+          "label": "spam",
+          "word": "on",
+          "count": 102,
+          "documents": 102,
+          "message_share": 0.1588785046728972
+        },
+        {
+          "label": "spam",
+          "word": "mobile",
+          "count": 96,
+          "documents": 96,
+          "message_share": 0.14953271028037382
+        },
+        {
+          "label": "spam",
+          "word": "ur",
+          "count": 94,
+          "documents": 94,
+          "message_share": 0.14641744548286603
+        },
+        {
+          "label": "spam",
+          "word": "and",
+          "count": 92,
+          "documents": 92,
+          "message_share": 0.14330218068535824
+        },
+        {
+          "label": "spam",
+          "word": "text",
+          "count": 92,
+          "documents": 92,
+          "message_share": 0.14330218068535824
+        },
+        {
+          "label": "spam",
+          "word": "claim",
+          "count": 91,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "stop",
+          "count": 91,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "with",
+          "count": 87,
+          "documents": 87,
+          "message_share": 0.13551401869158877
+        },
+        {
+          "label": "spam",
+          "word": "reply",
+          "count": 85,
+          "documents": 85,
+          "message_share": 0.13239875389408098
+        },
+        {
+          "label": "spam",
+          "word": "www",
+          "count": 81,
+          "documents": 81,
+          "message_share": 0.1261682242990654
+        },
+        {
+          "label": "spam",
+          "word": "of",
+          "count": 78,
+          "documents": 78,
+          "message_share": 0.12149532710280374
+        },
+        {
+          "label": "spam",
+          "word": "this",
+          "count": 78,
+          "documents": 78,
+          "message_share": 0.12149532710280374
+        },
+        {
+          "label": "spam",
+          "word": "our",
+          "count": 71,
+          "documents": 71,
+          "message_share": 0.11059190031152648
+        },
+        {
+          "label": "spam",
+          "word": "prize",
+          "count": 70,
+          "documents": 70,
+          "message_share": 0.10903426791277258
+        },
+        {
+          "label": "spam",
+          "word": "get",
+          "count": 69,
+          "documents": 69,
+          "message_share": 0.10747663551401869
+        },
+        {
+          "label": "spam",
+          "word": "only",
+          "count": 68,
+          "documents": 68,
+          "message_share": 0.1059190031152648
+        },
+        {
+          "label": "spam",
+          "word": "just",
+          "count": 66,
+          "documents": 66,
+          "message_share": 0.102803738317757
+        }
+      ]
+    },
+    "occurrences": {
+      "stopwords_hidden": [
+        {
+          "label": "ham",
+          "word": "gt",
+          "count": 288,
+          "documents": 224,
+          "message_share": 0.04961240310077519
+        },
+        {
+          "label": "ham",
+          "word": "lt",
+          "count": 287,
+          "documents": 224,
+          "message_share": 0.04961240310077519
+        },
+        {
+          "label": "ham",
+          "word": "just",
+          "count": 282,
+          "documents": 271,
+          "message_share": 0.060022148394241415
+        },
+        {
+          "label": "ham",
+          "word": "ok",
+          "count": 256,
+          "documents": 247,
+          "message_share": 0.05470653377630122
+        },
+        {
+          "label": "ham",
+          "word": "ll",
+          "count": 232,
+          "documents": 220,
+          "message_share": 0.048726467331118496
+        },
+        {
+          "label": "ham",
+          "word": "got",
+          "count": 227,
+          "documents": 216,
+          "message_share": 0.04784053156146179
+        },
+        {
+          "label": "ham",
+          "word": "know",
+          "count": 226,
+          "documents": 215,
+          "message_share": 0.047619047619047616
+        },
+        {
+          "label": "ham",
+          "word": "like",
+          "count": 224,
+          "documents": 206,
+          "message_share": 0.04562569213732005
+        },
+        {
+          "label": "ham",
+          "word": "good",
+          "count": 217,
+          "documents": 205,
+          "message_share": 0.04540420819490587
+        },
+        {
+          "label": "ham",
+          "word": "come",
+          "count": 214,
+          "documents": 201,
+          "message_share": 0.04451827242524917
+        },
+        {
+          "label": "ham",
+          "word": "ur",
+          "count": 203,
+          "documents": 171,
+          "message_share": 0.03787375415282392
+        },
+        {
+          "label": "ham",
+          "word": "time",
+          "count": 193,
+          "documents": 182,
+          "message_share": 0.040310077519379844
+        },
+        {
+          "label": "ham",
+          "word": "love",
+          "count": 186,
+          "documents": 157,
+          "message_share": 0.03477297895902547
+        },
+        {
+          "label": "ham",
+          "word": "day",
+          "count": 183,
+          "documents": 166,
+          "message_share": 0.03676633444075304
+        },
+        {
+          "label": "ham",
+          "word": "going",
+          "count": 164,
+          "documents": 158,
+          "message_share": 0.03499446290143964
+        },
+        {
+          "label": "ham",
+          "word": "want",
+          "count": 161,
+          "documents": 156,
+          "message_share": 0.0345514950166113
+        },
+        {
+          "label": "ham",
+          "word": "lor",
+          "count": 159,
+          "documents": 142,
+          "message_share": 0.03145071982281285
+        },
+        {
+          "label": "ham",
+          "word": "home",
+          "count": 156,
+          "documents": 154,
+          "message_share": 0.034108527131782945
+        },
+        {
+          "label": "ham",
+          "word": "need",
+          "count": 155,
+          "documents": 149,
+          "message_share": 0.03300110741971207
+        },
+        {
+          "label": "ham",
+          "word": "don",
+          "count": 146,
+          "documents": 130,
+          "message_share": 0.028792912513842746
+        },
+        {
+          "label": "ham",
+          "word": "da",
+          "count": 142,
+          "documents": 126,
+          "message_share": 0.027906976744186046
+        },
+        {
+          "label": "ham",
+          "word": "dont",
+          "count": 127,
+          "documents": 118,
+          "message_share": 0.026135105204872645
+        },
+        {
+          "label": "ham",
+          "word": "today",
+          "count": 127,
+          "documents": 126,
+          "message_share": 0.027906976744186046
+        },
+        {
+          "label": "ham",
+          "word": "think",
+          "count": 126,
+          "documents": 123,
+          "message_share": 0.02724252491694352
+        },
+        {
+          "label": "ham",
+          "word": "sorry",
+          "count": 121,
+          "documents": 112,
+          "message_share": 0.024806201550387597
+        },
+        {
+          "label": "ham",
+          "word": "did",
+          "count": 119,
+          "documents": 112,
+          "message_share": 0.024806201550387597
+        },
+        {
+          "label": "ham",
+          "word": "hi",
+          "count": 117,
+          "documents": 98,
+          "message_share": 0.021705426356589147
+        },
+        {
+          "label": "ham",
+          "word": "tell",
+          "count": 117,
+          "documents": 113,
+          "message_share": 0.025027685492801773
+        },
+        {
+          "label": "ham",
+          "word": "oh",
+          "count": 111,
+          "documents": 106,
+          "message_share": 0.023477297895902548
+        },
+        {
+          "label": "ham",
+          "word": "send",
+          "count": 111,
+          "documents": 107,
+          "message_share": 0.023698781838316724
+        },
+        {
+          "label": "spam",
+          "word": "free",
+          "count": 190,
+          "documents": 144,
+          "message_share": 0.22429906542056074
+        },
+        {
+          "label": "spam",
+          "word": "txt",
+          "count": 132,
+          "documents": 123,
+          "message_share": 0.19158878504672897
+        },
+        {
+          "label": "spam",
+          "word": "ur",
+          "count": 119,
+          "documents": 94,
+          "message_share": 0.14641744548286603
+        },
+        {
+          "label": "spam",
+          "word": "stop",
+          "count": 111,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "text",
+          "count": 108,
+          "documents": 92,
+          "message_share": 0.14330218068535824
+        },
+        {
+          "label": "spam",
+          "word": "mobile",
+          "count": 105,
+          "documents": 96,
+          "message_share": 0.14953271028037382
+        },
+        {
+          "label": "spam",
+          "word": "reply",
+          "count": 96,
+          "documents": 85,
+          "message_share": 0.13239875389408098
+        },
+        {
+          "label": "spam",
+          "word": "claim",
+          "count": 95,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "www",
+          "count": 81,
+          "documents": 81,
+          "message_share": 0.1261682242990654
+        },
+        {
+          "label": "spam",
+          "word": "prize",
+          "count": 79,
+          "documents": 70,
+          "message_share": 0.10903426791277258
+        },
+        {
+          "label": "spam",
+          "word": "just",
+          "count": 66,
+          "documents": 66,
+          "message_share": 0.102803738317757
+        },
+        {
+          "label": "spam",
+          "word": "cash",
+          "count": 64,
+          "documents": 54,
+          "message_share": 0.08411214953271028
+        },
+        {
+          "label": "spam",
+          "word": "new",
+          "count": 64,
+          "documents": 63,
+          "message_share": 0.09813084112149532
+        },
+        {
+          "label": "spam",
+          "word": "send",
+          "count": 59,
+          "documents": 58,
+          "message_share": 0.09034267912772585
+        },
+        {
+          "label": "spam",
+          "word": "uk",
+          "count": 59,
+          "documents": 56,
+          "message_share": 0.08722741433021806
+        },
+        {
+          "label": "spam",
+          "word": "won",
+          "count": 58,
+          "documents": 58,
+          "message_share": 0.09034267912772585
+        },
+        {
+          "label": "spam",
+          "word": "urgent",
+          "count": 57,
+          "documents": 56,
+          "message_share": 0.08722741433021806
+        },
+        {
+          "label": "spam",
+          "word": "nokia",
+          "count": 53,
+          "documents": 41,
+          "message_share": 0.06386292834890965
+        },
+        {
+          "label": "spam",
+          "word": "msg",
+          "count": 50,
+          "documents": 49,
+          "message_share": 0.0763239875389408
+        },
+        {
+          "label": "spam",
+          "word": "contact",
+          "count": 49,
+          "documents": 49,
+          "message_share": 0.0763239875389408
+        },
+        {
+          "label": "spam",
+          "word": "service",
+          "count": 49,
+          "documents": 47,
+          "message_share": 0.07320872274143302
+        },
+        {
+          "label": "spam",
+          "word": "win",
+          "count": 48,
+          "documents": 47,
+          "message_share": 0.07320872274143302
+        },
+        {
+          "label": "spam",
+          "word": "com",
+          "count": 47,
+          "documents": 47,
+          "message_share": 0.07320872274143302
+        },
+        {
+          "label": "spam",
+          "word": "week",
+          "count": 46,
+          "documents": 40,
+          "message_share": 0.06230529595015576
+        },
+        {
+          "label": "spam",
+          "word": "phone",
+          "count": 43,
+          "documents": 43,
+          "message_share": 0.06697819314641744
+        },
+        {
+          "label": "spam",
+          "word": "tone",
+          "count": 42,
+          "documents": 32,
+          "message_share": 0.04984423676012461
+        },
+        {
+          "label": "spam",
+          "word": "guaranteed",
+          "count": 41,
+          "documents": 41,
+          "message_share": 0.06386292834890965
+        },
+        {
+          "label": "spam",
+          "word": "customer",
+          "count": 38,
+          "documents": 38,
+          "message_share": 0.059190031152647975
+        },
+        {
+          "label": "spam",
+          "word": "min",
+          "count": 37,
+          "documents": 31,
+          "message_share": 0.048286604361370715
+        },
+        {
+          "label": "spam",
+          "word": "chat",
+          "count": 36,
+          "documents": 30,
+          "message_share": 0.04672897196261682
+        }
+      ],
+      "stopwords_included": [
+        {
+          "label": "ham",
+          "word": "you",
+          "count": 1879,
+          "documents": 1295,
+          "message_share": 0.2868217054263566
+        },
+        {
+          "label": "ham",
+          "word": "to",
+          "count": 1481,
+          "documents": 1153,
+          "message_share": 0.25537098560354377
+        },
+        {
+          "label": "ham",
+          "word": "the",
+          "count": 1062,
+          "documents": 812,
+          "message_share": 0.17984496124031008
+        },
+        {
+          "label": "ham",
+          "word": "and",
+          "count": 826,
+          "documents": 660,
+          "message_share": 0.1461794019933555
+        },
+        {
+          "label": "ham",
+          "word": "in",
+          "count": 761,
+          "documents": 685,
+          "message_share": 0.15171650055370986
+        },
+        {
+          "label": "ham",
+          "word": "me",
+          "count": 732,
+          "documents": 630,
+          "message_share": 0.13953488372093023
+        },
+        {
+          "label": "ham",
+          "word": "my",
+          "count": 679,
+          "documents": 560,
+          "message_share": 0.12403100775193798
+        },
+        {
+          "label": "ham",
+          "word": "it",
+          "count": 662,
+          "documents": 549,
+          "message_share": 0.12159468438538205
+        },
+        {
+          "label": "ham",
+          "word": "is",
+          "count": 656,
+          "documents": 553,
+          "message_share": 0.12248062015503876
+        },
+        {
+          "label": "ham",
+          "word": "that",
+          "count": 540,
+          "documents": 467,
+          "message_share": 0.10343300110741971
+        },
+        {
+          "label": "ham",
+          "word": "for",
+          "count": 481,
+          "documents": 424,
+          "message_share": 0.09390919158361019
+        },
+        {
+          "label": "ham",
+          "word": "of",
+          "count": 478,
+          "documents": 417,
+          "message_share": 0.09235880398671097
+        },
+        {
+          "label": "ham",
+          "word": "have",
+          "count": 426,
+          "documents": 387,
+          "message_share": 0.08571428571428572
+        },
+        {
+          "label": "ham",
+          "word": "so",
+          "count": 421,
+          "documents": 392,
+          "message_share": 0.08682170542635659
+        },
+        {
+          "label": "ham",
+          "word": "but",
+          "count": 420,
+          "documents": 395,
+          "message_share": 0.08748615725359911
+        },
+        {
+          "label": "ham",
+          "word": "can",
+          "count": 420,
+          "documents": 382,
+          "message_share": 0.08460686600221484
+        },
+        {
+          "label": "ham",
+          "word": "are",
+          "count": 398,
+          "documents": 353,
+          "message_share": 0.07818383167220376
+        },
+        {
+          "label": "ham",
+          "word": "not",
+          "count": 393,
+          "documents": 369,
+          "message_share": 0.08172757475083056
+        },
+        {
+          "label": "ham",
+          "word": "your",
+          "count": 381,
+          "documents": 335,
+          "message_share": 0.07419712070874862
+        },
+        {
+          "label": "ham",
+          "word": "on",
+          "count": 372,
+          "documents": 347,
+          "message_share": 0.07685492801771872
+        },
+        {
+          "label": "ham",
+          "word": "at",
+          "count": 362,
+          "documents": 335,
+          "message_share": 0.07419712070874862
+        },
+        {
+          "label": "ham",
+          "word": "do",
+          "count": 350,
+          "documents": 312,
+          "message_share": 0.0691029900332226
+        },
+        {
+          "label": "ham",
+          "word": "we",
+          "count": 343,
+          "documents": 288,
+          "message_share": 0.06378737541528239
+        },
+        {
+          "label": "ham",
+          "word": "be",
+          "count": 327,
+          "documents": 296,
+          "message_share": 0.06555924695459579
+        },
+        {
+          "label": "ham",
+          "word": "if",
+          "count": 321,
+          "documents": 294,
+          "message_share": 0.06511627906976744
+        },
+        {
+          "label": "ham",
+          "word": "will",
+          "count": 320,
+          "documents": 288,
+          "message_share": 0.06378737541528239
+        },
+        {
+          "label": "ham",
+          "word": "how",
+          "count": 299,
+          "documents": 280,
+          "message_share": 0.06201550387596899
+        },
+        {
+          "label": "ham",
+          "word": "get",
+          "count": 297,
+          "documents": 275,
+          "message_share": 0.06090808416389812
+        },
+        {
+          "label": "ham",
+          "word": "gt",
+          "count": 288,
+          "documents": 224,
+          "message_share": 0.04961240310077519
+        },
+        {
+          "label": "ham",
+          "word": "lt",
+          "count": 287,
+          "documents": 224,
+          "message_share": 0.04961240310077519
+        },
+        {
+          "label": "spam",
+          "word": "to",
+          "count": 584,
+          "documents": 400,
+          "message_share": 0.6230529595015576
+        },
+        {
+          "label": "spam",
+          "word": "call",
+          "count": 302,
+          "documents": 277,
+          "message_share": 0.43146417445482865
+        },
+        {
+          "label": "spam",
+          "word": "you",
+          "count": 257,
+          "documents": 211,
+          "message_share": 0.32866043613707163
+        },
+        {
+          "label": "spam",
+          "word": "your",
+          "count": 237,
+          "documents": 202,
+          "message_share": 0.3146417445482866
+        },
+        {
+          "label": "spam",
+          "word": "free",
+          "count": 190,
+          "documents": 144,
+          "message_share": 0.22429906542056074
+        },
+        {
+          "label": "spam",
+          "word": "for",
+          "count": 181,
+          "documents": 157,
+          "message_share": 0.24454828660436137
+        },
+        {
+          "label": "spam",
+          "word": "the",
+          "count": 181,
+          "documents": 147,
+          "message_share": 0.22897196261682243
+        },
+        {
+          "label": "spam",
+          "word": "now",
+          "count": 162,
+          "documents": 154,
+          "message_share": 0.2398753894080997
+        },
+        {
+          "label": "spam",
+          "word": "or",
+          "count": 156,
+          "documents": 148,
+          "message_share": 0.23052959501557632
+        },
+        {
+          "label": "spam",
+          "word": "is",
+          "count": 139,
+          "documents": 124,
+          "message_share": 0.19314641744548286
+        },
+        {
+          "label": "spam",
+          "word": "txt",
+          "count": 132,
+          "documents": 123,
+          "message_share": 0.19158878504672897
+        },
+        {
+          "label": "spam",
+          "word": "on",
+          "count": 121,
+          "documents": 102,
+          "message_share": 0.1588785046728972
+        },
+        {
+          "label": "spam",
+          "word": "from",
+          "count": 120,
+          "documents": 114,
+          "message_share": 0.17757009345794392
+        },
+        {
+          "label": "spam",
+          "word": "ur",
+          "count": 119,
+          "documents": 94,
+          "message_share": 0.14641744548286603
+        },
+        {
+          "label": "spam",
+          "word": "have",
+          "count": 113,
+          "documents": 106,
+          "message_share": 0.16510903426791276
+        },
+        {
+          "label": "spam",
+          "word": "stop",
+          "count": 111,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "text",
+          "count": 108,
+          "documents": 92,
+          "message_share": 0.14330218068535824
+        },
+        {
+          "label": "spam",
+          "word": "mobile",
+          "count": 105,
+          "documents": 96,
+          "message_share": 0.14953271028037382
+        },
+        {
+          "label": "spam",
+          "word": "and",
+          "count": 104,
+          "documents": 92,
+          "message_share": 0.14330218068535824
+        },
+        {
+          "label": "spam",
+          "word": "reply",
+          "count": 96,
+          "documents": 85,
+          "message_share": 0.13239875389408098
+        },
+        {
+          "label": "spam",
+          "word": "claim",
+          "count": 95,
+          "documents": 91,
+          "message_share": 0.14174454828660435
+        },
+        {
+          "label": "spam",
+          "word": "with",
+          "count": 93,
+          "documents": 87,
+          "message_share": 0.13551401869158877
+        },
+        {
+          "label": "spam",
+          "word": "this",
+          "count": 81,
+          "documents": 78,
+          "message_share": 0.12149532710280374
+        },
+        {
+          "label": "spam",
+          "word": "www",
+          "count": 81,
+          "documents": 81,
+          "message_share": 0.1261682242990654
+        },
+        {
+          "label": "spam",
+          "word": "of",
+          "count": 80,
+          "documents": 78,
+          "message_share": 0.12149532710280374
+        },
+        {
+          "label": "spam",
+          "word": "prize",
+          "count": 79,
+          "documents": 70,
+          "message_share": 0.10903426791277258
+        },
+        {
+          "label": "spam",
+          "word": "our",
+          "count": 72,
+          "documents": 71,
+          "message_share": 0.11059190031152648
+        },
+        {
+          "label": "spam",
+          "word": "get",
+          "count": 70,
+          "documents": 69,
+          "message_share": 0.10747663551401869
+        },
+        {
+          "label": "spam",
+          "word": "in",
+          "count": 69,
+          "documents": 61,
+          "message_share": 0.09501557632398754
+        },
+        {
+          "label": "spam",
+          "word": "only",
+          "count": 68,
+          "documents": 68,
+          "message_share": 0.1059190031152648
+        }
+      ]
+    }
+  },
+  "methodology": {
+    "max_words_per_class": 30,
+    "minimum_documents_per_word": 10,
+    "scope": "Descriptive summaries of all cleaned, labeled messages; not model fitting.",
+    "lengths": "Unicode and whitespace normalized; characters include punctuation and spaces; words are whitespace-separated groups.",
+    "histograms": "Shared integer-width bins; shares use the number of messages within each class.",
+    "words": "Case-folded alphabetic tokens with at least two letters. Numeric-only tokens are excluded. Stopword removal uses scikit-learn's English list and affects only display.",
+    "word_counts": "Messages mode counts each word once per message; occurrences mode counts repetitions. message_share always uses document frequency divided by class size.",
+    "publication": "Only class summaries, histogram bins and frequent-word counts are stored. Individual messages and source-row identifiers are omitted; rare-word suppression is not a formal anonymity guarantee."
+  }
+}
