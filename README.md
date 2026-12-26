@@ -41,6 +41,19 @@ The repository includes the trained pipeline and aggregate analytics. **Run the 
 
 The three app tabs are **Check a message**, **Analyze a CSV**, and **Explore the model**. Try the supplied [fictional example CSV](examples/messages.csv) to explore batch analysis.
 
+### Check a CSV before a batch upload
+
+Save this example as a UTF-8 file named `sample.csv`. In **Analyze a CSV**, upload the file and select `message` as the text column.
+
+```csv
+id,message
+1,"Please bring milk, bread and tea."
+2,""
+3,"The meeting starts at noon."
+```
+
+The quotes around the first message keep its commas inside one field. Expect two analyzed rows and one skipped row. In the downloaded results, the second row should have the status `Skipped: empty message`. If an upload reports more fields than the header, check for unquoted commas before splitting the file into smaller batches.
+
 **Upload limits:** 2,000 rows · 10 MB · 5,000 characters per message. Empty or oversized messages remain in the results with a skipped status. The download contains `row`, `message`, `prediction`, `spam_score`, and `status`; scores range from 0 to 1.
 
 ## How it works
