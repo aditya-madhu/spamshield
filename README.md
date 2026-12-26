@@ -144,6 +144,17 @@ For a separate experiment, add `--output-dir experiments/run_01`. The app contin
 
 ## Run the tests
 
+**Windows PowerShell**
+
+If you followed the Windows setup above, run these commands from the repository root. This keeps pytest and the trained model dependencies in the same environment as the app.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+**macOS or Linux with the virtual environment activated**
+
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
